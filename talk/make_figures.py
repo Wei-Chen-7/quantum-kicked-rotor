@@ -4,10 +4,15 @@ Each figure makes one point, and its labels sit on the plot instead of in a
 legend. Every figure is drawn at the size it has on the slide, so the font
 sizes on screen are the ones set here. Run from the repo root:
     python talk/make_figures.py
-It takes about a minute and writes PDFs to talk/figures/.
+It takes about two minutes and writes PDFs to talk/figures/.
+
+The talk keeps the real parameters in view: a rotor with moment of inertia I,
+kicked every T with strength k (an action), has K = kT/I and an effective
+Planck constant hbar_eff = hbar T / I. The code's ``hbar`` is hbar_eff.
 """
 
 import argparse
+import importlib.util
 import pathlib
 import sys
 
@@ -197,7 +202,7 @@ def fig_distribution(ms, avg, K=5.0, hbar=0.5, n_kicks=5000):
     ax.set_xticks([-400, -200, 0, 200, 400])
     ax.set_ylim(1e-12, 0.3)
     ax.set_yticks([1e-12, 1e-8, 1e-4, 1])
-    ax.set_xlabel(r"momentum $m$  ($p = m\hbar$)")
+    ax.set_xlabel(r"momentum $m$  ($L = m\hbar$)")
     ax.set_ylabel("probability")
     save(fig, "distribution")
     return xi
@@ -223,7 +228,8 @@ def fig_anderson(ms, avg, hbar=0.5, half_width=150):
     fig, axes = plt.subplots(2, 2, figsize=(4.6, 1.62), layout="constrained", height_ratios=(1, 2.1), sharex="col")
     for col, (sites, energy, prob, title, top, xlabel) in enumerate((
         (x, eps, prob_x, "Disordered crystal", "random\nenergy", r"position $x$ (site)"),
-        (m, phase, prob_m, rf"Kicked rotor, $\hbar = {hbar}$", "phase\n" + r"$\hbar m^2/2$", r"momentum $m$"),
+        (m, phase, prob_m, rf"Kicked rotor, $\hbar_{{\rm eff}} = {hbar}$", "phase\n" + r"$\hbar_{\rm eff} m^2/2$",
+         r"momentum $m$"),
     )):
         ax = axes[0, col]
         ax.vlines(sites, 0, energy, color="#999999", lw=0.6)
@@ -311,6 +317,51 @@ def fig_floquet_states(K=5.0, hbar=0.5, N=1024, beta=0.2):
     return centers[chosen], unitarity, residual
 
 
+def load_experiment_07():
+    """Experiment 07 as a module (its file name starts with a digit, so it can't be imported by name)."""
+    spec = importlib.util.spec_from_file_location("exp07", REPO_ROOT / "experiments" / "07_bonus_xi_scaling.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def fig_xi_scaling(K=5.0):
+    """xi against the kick strength in units of hbar, k/hbar = K/hbar_eff.
+
+    Uses experiment 07's scan at K = 5 (41 values of hbar_eff from 0.2 to 1), so
+    the points are the ones in the report's scaling figure.
+    """
+    exp07 = load_experiment_07()
+    D = float(exp07.classical_D([K], exp07.N_PARTICLES, exp07.D_WINDOW)[0][0])
+    runs = exp07.good([exp07.localization_run(K, float(h), D) for h in exp07.HBAR_SCAN])
+    hbar = np.array([run["hbar"] for run in runs])
+    xi = np.array([run["xi"] for run in runs])
+    k_over_hbar = K / hbar
+
+    fig, ax = plt.subplots(figsize=(3.05, 2.35), layout="constrained")
+    x = np.geomspace(4.5, 27, 100)
+    ax.loglog(x, 0.5 * x**2, "--", color=TEXT, lw=1)
+    ax.loglog(k_over_hbar, xi, "o", ms=3.5, color=QUANTUM, mec="white", mew=0.4)
+    mark = int(np.argmin(np.abs(hbar - 0.5)))
+    ax.plot(k_over_hbar[mark], xi[mark], "o", ms=9, mfc="none", mec=TEXT, mew=1)
+    ax.annotate(r"$\hbar_{\rm eff} = 0.5$" + "\n(slides 4, 5)", xy=(k_over_hbar[mark], xi[mark]),
+                xytext=(10.8, 17), fontsize=8.5, color=TEXT,
+                arrowprops=dict(arrowstyle="->", color="#555555", lw=0.8))
+    ax.text(6.3, 0.5 * 6.3**2 * 1.9, r"$\frac{1}{2}\,(k/\hbar)^2$", fontsize=10, color=TEXT, ha="right")
+    ax.text(4.8, 330, f"dots: simulation, $K = {K:g}$", fontsize=8.5, color=TEXT, ha="left", va="center")
+    ax.set_xlim(4.5, 27)
+    ax.set_ylim(8, 500)
+    ax.set_xticks([5, 10, 20], ["5", "10", "20"])
+    ax.set_xticks([], minor=True)
+    ax.set_yticks([10, 30, 100, 300], ["10", "30", "100", "300"])
+    ax.set_yticks([], minor=True)
+    ax.set_xlabel(r"kick strength in units of $\hbar$:  $k/\hbar$")
+    ax.set_ylabel(r"localization length $\xi$")
+    ratio = xi / (0.5 * k_over_hbar**2)
+    save(fig, "xi_scaling")
+    return D, xi.max(), xi.min(), float(np.median(ratio)), float(ratio.min()), float(ratio.max()), xi[mark]
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.parse_args(argv)
@@ -329,7 +380,10 @@ def main(argv=None):
     fig_cold_atoms()
     centers, unitarity, residual = fig_floquet_states()
     print(f"Floquet states centered at m = {list(centers)}; U unitary to {unitarity:.1e}; residual {residual:.1e}")
-    print(f"Wrote 7 figures to {OUT.relative_to(REPO_ROOT)}/")
+    D, xi_max, xi_min, median, low, high, xi_half = fig_xi_scaling()
+    print(f"xi scaling (experiment 07's scan, K = 5, D = {D:.2f}): xi from {xi_max:.0f} down to {xi_min:.1f};"
+          f" xi / (k/hbar)^2/2 has median {median:.2f}, range {low:.2f} to {high:.2f}; xi = {xi_half:.1f} at hbar_eff = 0.5")
+    print(f"Wrote 8 figures to {OUT.relative_to(REPO_ROOT)}/")
 
 
 if __name__ == "__main__":
