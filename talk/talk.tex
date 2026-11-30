@@ -1,0 +1,363 @@
+% Short talk (11 slides plus 2 backup) on dynamical localization. Figures: python talk/make_figures.py
+% Build from this folder: latexmk -pdf talk.tex
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% metropolis without its font theme (that one needs XeLaTeX for the Fira fonts)
+\useinnertheme{metropolis}
+\useoutertheme[progressbar=frametitle,numbering=fraction]{metropolis}
+\usecolortheme{metropolis}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{appendixnumberbeamer}
+
+\graphicspath{{figures/}}
+\pdfstringdefDisableCommands{\def\translate#1{#1}}  % lets \appendix make its bookmark
+\setbeamerfont{title}{size=\Large}
+\setbeamerfont{subtitle}{size=\normalsize}
+\setbeamertemplate{itemize items}{\textbullet}
+\setbeamerfont{block title}{series=\bfseries}
+\setlength{\leftmargini}{1.2em}
+
+\definecolor{classical}{HTML}{1F77B4}   % blue in every figure
+\definecolor{quantum}{HTML}{C05600}     % a darker shade of the orange in the figures, for text
+\definecolor{kick}{HTML}{D62728}
+\newcommand{\cl}{\textcolor{classical}{\textbf{Classical}}}
+\newcommand{\qu}{\textcolor{quantum}{\textbf{Quantum}}}
+\newcommand{\src}[1]{{\small\color{gray}[#1]}}
+\newcommand{\smallnote}[1]{\par\vfill{\scriptsize\color{gray}#1\par}}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\heff}{\hbar_{\mathrm{eff}}}
+% less space around displayed equations, for the fuller slides (use after any size command)
+\newcommand{\tightdisplays}{\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{3pt}}
+
+\title{Dynamical Localization in the Quantum Kicked Rotor}
+\subtitle{How quantum mechanics stops a chaotic system from absorbing energy}
+\author{Wei Chen}
+\institute{PHY 315: Quantum Mechanics}
+\date{November 2026}
+
+\begin{document}
+
+% metropolis stacks a page-high box on the title page; the slide is fine, so don't report it
+{\vfuzz=20pt\maketitle}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{The question}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \begin{itemize}
+        \item \textbf{Classical chaos:} two runs that start $10^{-6}$ apart look completely different after about
+        13 kicks.
+        \item \textbf{Quantum mechanics:} time evolution is unitary, so
+        \[ \langle\psi_1(t)|\psi_2(t)\rangle = \langle\psi_1(0)|\psi_2(0)\rangle . \]
+        Two states can't fly apart.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics{two_runs.pdf}
+    \end{column}
+  \end{columns}
+  \vspace{1em}
+  \begin{center}
+    \alert{So what does quantum mechanics do with a system that is chaotic classically?} \src{1}
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{The kicked rotor}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.34\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \draw[thick] (0,0) circle (1.3);
+        \draw (0,0) -- (1.75,0);
+        \draw[dashed] (0,0) -- (50:1.3);
+        \draw (0.5,0) arc (0:50:0.5);
+        \node at (25:0.75) {$\theta$};
+        \draw[->, very thick, kick] (50:1.3) -- ++(140:0.95) node[above] {kick};
+        \fill[classical] (50:1.3) circle (0.14);
+        % one kick per period
+        \begin{scope}[yshift=-2.35cm, xshift=-1.6cm]
+          \draw[->] (0,0) -- (3.4,0) node[right] {$t$};
+          \foreach \t in {0,...,4} {
+            \draw[kick, thick] (0.7*\t,0) -- (0.7*\t,0.55);
+            \node[below] at (0.7*\t,0) {\small \t};
+          }
+          \node[kick, above] at (1.4,0.55) {\small kicks};
+        \end{scope}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.64\textwidth}
+      \begin{itemize}
+        \item A rotor with moment of inertia $I$: angle $\theta$, angular momentum $L$
+        \item Kicked every $T$ seconds, with strength $k$:
+        \[ H = \frac{L^2}{2I} + k\cos\theta\sum_n \delta(t-nT) \]
+        \item Each kick: $L \to L + k\sin\theta$
+        \item One number decides how chaotic it is: $K = kT/I$. Large $K$: chaos.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \smallnote{The plots use $p = LT/I$. Equations for one period: backup slides.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{How to read a phase plot}
+  \centering
+  \includegraphics{phase_plots.pdf}
+  \par\vspace{-1.1em}
+  \small
+  \begin{minipage}[t]{0.44\textwidth}
+    \begin{itemize}
+      \item One dot is $(\theta, p)$ just before a kick, like a strobe photo. Numbers count the kicks \src{2}.
+    \end{itemize}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.54\textwidth}
+    \begin{itemize}
+      \item $K = 0.5$: one run's dots lie on a curve. Curves all the way across are \alert{walls} for $p$.
+      \item $K = 5$: one run fills the square. Above $K \approx 1$ the last wall breaks \src{3}.
+    \end{itemize}
+  \end{minipage}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Classical vs.\ quantum: the energy}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.43\textwidth}
+      \begin{itemize}
+        \item \cl\ ($K = 5$): each kick pushes $p$ up or down at random. A random walk: the energy grows
+        forever.
+        \item \qu\ (same $H$, Schr\"odinger equation): follows the classical curve for about 12 kicks,
+        then \alert{stops}.
+        \item This is \alert{dynamical localization} \src{4}.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{energy.pdf}
+    \end{column}
+  \end{columns}
+  \smallnote{$K = 5$, $k/\hbar = 10$. Quantum: exact numerical solution. Classical: average over 20\,000 runs.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Where the momentum ends up}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.43\textwidth}
+      \begin{itemize}
+        \item Probability of each momentum $L = m\hbar$ after 5000 kicks
+        \item \cl: wide, still spreading
+        \item \qu: narrow, with straight sides on this log scale (exponential tails)
+        \item Its width, $\xi \approx 45$ steps, is the \alert{localization length}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{distribution.pdf}
+    \end{column}
+  \end{columns}
+  \smallnote{$K = 5$, $k/\hbar = 10$. Quantum: averaged over kicks 2500 to 5000. Dashed line: the fit,
+  $|\psi_m|^2 \propto e^{-2|m|/\xi}$.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{What sets the localization length?}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.53\textwidth}
+      \small\tightdisplays
+      \begin{itemize}
+        \item One kick changes $L$ by up to $k$: a random step of up to $k/\hbar$ momentum steps
+        \item After $n$ kicks: $\avg{m^2} \approx \frac12 (k/\hbar)^2\, n$
+        \item It stops after $n \sim \xi$ kicks (backup), when $\avg{m^2} \sim \xi^2$:
+      \end{itemize}
+      \[ \xi \approx \frac{1}{2}\left(\frac{k}{\hbar}\right)^{2} \quad \src{5} \]
+      \begin{itemize}
+        \item Only $k/\hbar$ matters. $I$, $T$ only decide if it is chaotic ($K = kT/I \gtrsim 1$).
+        \item Width in angular momentum: $\hbar\xi \approx k^2/2\hbar$
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{xi_scaling.pdf}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Why it stops: interference}
+  \centering
+  \includegraphics{anderson.pdf}
+  \small
+  \begin{itemize}
+    \item \textbf{Anderson (1958):} random site energies make an electron's waves interfere and cancel, so it
+    stays near where it started \src{6, 7}.
+    \item \textbf{Kicked rotor:} the ``sites'' are the momentum steps $m$. Their phases between kicks,
+    $\hbar T m^2/2I$ (mod $2\pi$), look random. Same math: stuck in momentum \src{8}.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Seen in the lab: cold atoms}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item Moore et al.\ (1995) \src{9}: cold sodium atoms in a standing wave of laser light, switched on
+        in short pulses (the kicks)
+        \item One momentum step is $2\hbar k_L$ ($k_L$: the laser's wave number)
+        \item Their kicks had $k/\hbar \approx 5.8$, so $\xi \approx \frac12 (5.8)^2 \approx 17$ steps
+        \item The spread grew for about 8 kicks, then stopped, with an exponential shape
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics{cold_atoms.pdf}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{What this adds to PHY 315}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.4\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+    \toprule
+    \textbf{In class} & \textbf{In this project} \\
+    \midrule
+    Stationary states: $H|n\rangle = E_n|n\rangle$ &
+    \leavevmode\alert{Floquet states}, for an $H$ that repeats in time: $U|\phi\rangle = e^{-i\omega}|\phi\rangle$
+    (backup) \\
+    Ehrenfest theorem & Quantum follows classical only for a short time (here about 12 kicks) \\
+    Energy--time uncertainty & Estimates when the growth stops, and so $\xi$ \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Summary, and what remains to be done}
+  \begin{block}{Take-home message}
+    \begin{enumerate}
+      \item Classical: chaos, so the energy grows forever.
+      \item Quantum: the energy grows, then stops, within $\xi \approx \frac12 (k/\hbar)^2$ momentum states (dynamical localization).
+      \item The cause is interference, the same physics as Anderson localization.
+    \end{enumerate}
+  \end{block}
+  \begin{columns}[t,onlytextwidth]
+    \begin{column}{0.45\textwidth}
+      \textbf{Done}
+      \begin{itemize}
+        \item Simulations, checked against exact results
+        \item All slides and figures
+        \item What sets $\xi$, in real units
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.53\textwidth}
+      \textbf{Still to do}
+      \begin{itemize}
+        \item Speaker notes in my own words; rehearse
+        \item Link to topics later in the course
+        \item Final check of the references
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{References}
+  \scriptsize
+  \begin{enumerate}
+    \setlength{\itemsep}{0pt}
+    \item[{[1]}] M. C. Gutzwiller, ``Quantum chaos,'' Scientific American \textbf{266}(1), 78 (1992).
+    \item[{[2]}] H. J. Korsch, E. M. Graefe, H.-J. Jodl, ``The kicked rotor: computer-based studies of chaotic
+    dynamics,'' Am.\ J. Phys.\ \textbf{76}, 498 (2008).
+    \item[{[3]}] J. M. Greene, ``A method for determining a stochastic transition,'' J. Math.\ Phys.\ \textbf{20},
+    1183 (1979).
+    \item[{[4]}] G. Casati, B. V. Chirikov, F. M. Izraelev, J. Ford, ``Stochastic behavior of a quantum pendulum
+    under a periodic perturbation,'' Lecture Notes in Physics \textbf{93}, 334 (Springer, 1979).
+    \item[{[5]}] D. L. Shepelyansky, ``Localization of quasienergy eigenfunctions in action space,'' Phys.\ Rev.\
+    Lett.\ \textbf{56}, 677 (1986).
+    \item[{[6]}] P. W. Anderson, ``Absence of diffusion in certain random lattices,'' Phys.\ Rev.\ \textbf{109},
+    1492 (1958).
+    \item[{[7]}] A. Lagendijk, B. van Tiggelen, D. S. Wiersma, ``Fifty years of Anderson localization,'' Physics
+    Today \textbf{62}(8), 24 (2009).
+    \item[{[8]}] S. Fishman, D. R. Grempel, R. E. Prange, ``Chaos, quantum recurrences, and Anderson
+    localization,'' Phys.\ Rev.\ Lett.\ \textbf{49}, 509 (1982).
+    \item[{[9]}] F. L. Moore, J. C. Robinson, C. F. Bharucha, B. Sundaram, M. G. Raizen, ``Atom optics realization
+    of the quantum $\delta$-kicked rotor,'' Phys.\ Rev.\ Lett.\ \textbf{75}, 4598 (1995).
+    \item[{[10]}] Y. Guo et al., ``Observation of many-body dynamical localization,'' Science, 716 (2025),
+    doi:10.1126/science.adn8625.
+  \end{enumerate}
+\end{frame}
+
+% ===========================================================================
+\appendix
+
+\begin{frame}{Backup: from the rotor to the standard map}
+  \small\tightdisplays
+  \begin{itemize}
+    \item Each kick: $L \to L + k\sin\theta$. Between kicks: $\theta \to \theta + LT/I$. With $p = LT/I$, one
+    period is the \alert{standard map}:
+    \[ p_{n+1} = p_n + K\sin\theta_n, \qquad \theta_{n+1} = \theta_n + p_{n+1}, \qquad K = \frac{kT}{I} \]
+    \item Quantum: $L = m\hbar$, so $p = m\,\heff$ with the effective Planck constant $\heff = \hbar T/I$.
+    The talk's runs use $K = 5$ and $\heff = 0.5$, so $k/\hbar = K/\heff = 10$.
+    \item One period of the quantum rotor: multiply $\psi(\theta)$ by $e^{-iK\cos\theta/\heff}$, then each
+    momentum component by $e^{-i\heff m^2/2}$ (done exactly with FFTs).
+    \item In general $\xi \approx D/\heff^2$ \src{5}, where $D \approx K^2/2$ is the classical diffusion rate; so
+    the $\frac12$ in $\xi \approx \frac12 (k/\hbar)^2$ follows $D/K^2$ (0.3 at $K = 9.75$).
+    \item No localization if $\hbar T/I$ is a rational multiple of $4\pi$: the phases then repeat (quantum
+    resonance).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: Floquet states}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.43\textwidth}
+      \small
+      \begin{itemize}
+        \item $H$ repeats every period, so use the one-period operator $U$:
+        \[ U|\phi_k\rangle = e^{-i\omega_k}|\phi_k\rangle \]
+        $\omega_k$ is the \alert{quasienergy}.
+        \item After $n$ kicks, $|\psi_n\rangle = \sum_k c_k\, e^{-in\omega_k}|\phi_k\rangle$: each term only
+        turns its phase.
+        \item The $|\phi_k\rangle$ are localized (right), so $\avg{p^2}$ is a sum of a few oscillating terms
+        and can't grow forever.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{floquet_states.pdf}
+    \end{column}
+  \end{columns}
+  \smallnote{Three eigenstates of $U$ ($K = 5$, $\heff = 0.5$, 1024 momentum states). A small shift
+  $m \to m + 0.2$ separates mirror-image pairs of states.}
+\end{frame}
+
+\begin{frame}{Backup: why the growth stops after about $\xi$ kicks}
+  \begin{itemize}
+    \item About $\xi$ Floquet states take part. Their quasienergies fill $[0, 2\pi)$, so their spacing is about
+    $2\pi/\xi$.
+    \item Energy--time uncertainty: the motion can only ``notice'' this spacing after $t^* \sim \xi$ kicks.
+    Before that the spectrum looks continuous, and the motion follows the classical random walk,
+    $\avg{m^2} \approx \frac12 (k/\hbar)^2\, t$.
+    \item At $t^*$ the state covers about $\xi$ momentum states, $\avg{m^2} \sim \xi^2$, so
+    \[ \xi^2 \sim \tfrac12 (k/\hbar)^2\,\xi \quad\Longrightarrow\quad \xi \sim \tfrac12 (k/\hbar)^2 = D/\heff^2 . \]
+  \end{itemize}
+  \smallnote{This fixes only the order of the break time: by the 25\% rule, the measured break times are 0.1 to
+  0.3 of $\xi$ (about 12 kicks for $\xi = 45$).}
+\end{frame}
+
+\begin{frame}{Backup: cold atoms, the numbers}
+  \begin{itemize}
+    \item A standing wave of light gives a potential $\propto \cos(2k_L x)$, so $\theta = 2k_L x$. The atom
+    (mass $M$) acts as a rotor with $I = M/(2k_L)^2$, and one momentum step is $2\hbar k_L$.
+    \item Moore et al.\ write $\kappa = 11.6$ and $\bar k = 8\omega_r T = 2.0$ for $K$ and $\heff$, so
+    $k/\hbar = \kappa/\bar k = 5.8$ \src{9}.
+    \item They define $\xi$ by the $1/e$ point of the probability, which is half of ours.
+    \item 2025: localization was also seen with strongly interacting atoms \src{10}.
+  \end{itemize}
+\end{frame}
+
+\end{document}
