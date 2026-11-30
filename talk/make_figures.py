@@ -218,7 +218,7 @@ def anderson_time_average(L=301, W=1.6, seed=7):
     return np.arange(L) - L // 2, eps, prob
 
 
-def fig_anderson(ms, avg, hbar=0.5, half_width=150):
+def fig_anderson(ms, avg, K=5.0, hbar=0.5, half_width=150):
     """Side by side: random site energies -> stuck in position; pseudo-random phases -> stuck in momentum."""
     x, eps, prob_x = anderson_time_average(L=2 * half_width + 1)
     keep = np.abs(ms) <= half_width
@@ -228,7 +228,7 @@ def fig_anderson(ms, avg, hbar=0.5, half_width=150):
     fig, axes = plt.subplots(2, 2, figsize=(4.6, 1.62), layout="constrained", height_ratios=(1, 2.1), sharex="col")
     for col, (sites, energy, prob, title, top, xlabel) in enumerate((
         (x, eps, prob_x, "Disordered crystal", "random\nenergy", r"position $x$ (site)"),
-        (m, phase, prob_m, rf"Kicked rotor, $\hbar_{{\rm eff}} = {hbar}$", "phase\n" + r"$\hbar_{\rm eff} m^2/2$",
+        (m, phase, prob_m, rf"Kicked rotor, $k/\hbar = {K / hbar:g}$", "phase\n" + r"$\hbar T m^2/2I$",
          r"momentum $m$"),
     )):
         ax = axes[0, col]
@@ -344,7 +344,7 @@ def fig_xi_scaling(K=5.0):
     ax.loglog(k_over_hbar, xi, "o", ms=3.5, color=QUANTUM, mec="white", mew=0.4)
     mark = int(np.argmin(np.abs(hbar - 0.5)))
     ax.plot(k_over_hbar[mark], xi[mark], "o", ms=9, mfc="none", mec=TEXT, mew=1)
-    ax.annotate(r"$\hbar_{\rm eff} = 0.5$" + "\n(slides 4, 5)", xy=(k_over_hbar[mark], xi[mark]),
+    ax.annotate("slides 4, 5", xy=(k_over_hbar[mark], xi[mark]),
                 xytext=(10.8, 17), fontsize=8.5, color=TEXT,
                 arrowprops=dict(arrowstyle="->", color="#555555", lw=0.8))
     ax.text(6.3, 0.5 * 6.3**2 * 1.9, r"$\frac{1}{2}\,(k/\hbar)^2$", fontsize=10, color=TEXT, ha="right")

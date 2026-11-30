@@ -94,7 +94,7 @@ The animation frames in `slides/anim/` are cut from the GIF by `slides/make_anim
 
 ## Short talk
 
-`talk/talk.pdf` is a short Beamer deck: 11 numbered slides, one idea each, plus 2 backup slides (Floquet states, and why the growth stops after about $\xi$ kicks). It keeps the rotor's real parameters in view: moment of inertia $I$, kick period $T$, kick strength $k$ and $\hbar$, which enter only as $K = kT/I$ and $\hbar_{\rm eff} = \hbar T/I$ (the code's `hbar`), and one slide shows how they set the localization length, $\xi \approx \tfrac12 (k/\hbar)^2$, using experiment 07's scan. The figures are drawn at the size they have on the slides, so their text stays readable. To redraw them (about 2 minutes) and rebuild the deck:
+`talk/talk.pdf` is a short Beamer deck: 11 numbered slides, one idea each, plus 4 backup slides (from the rotor to the standard map, Floquet states, why the growth stops after about $\xi$ kicks, and the cold-atom numbers). It keeps the rotor's real parameters in view: moment of inertia $I$, kick period $T$, kick strength $k$ and $\hbar$. The presented slides use only $K = kT/I$ and $k/\hbar$; the effective Planck constant $\hbar_{\rm eff} = \hbar T/I$ (the code's `hbar`) appears only in the backup slides. One slide shows how the parameters set the localization length, $\xi \approx \tfrac12 (k/\hbar)^2$, using experiment 07's scan. The figures are drawn at the size they have on the slides, so their text stays readable. To redraw them (about 2 minutes) and rebuild the deck:
 
 ```powershell
 .\.venv\Scripts\python talk\make_figures.py
