@@ -41,7 +41,7 @@ tests/          pytest validation checks
 figures/        every experiment saves its figures here
 report/         LaTeX report
 slides/         Beamer deck (full talk)
-talk/           short Beamer deck for class (11 slides) and its figure script
+talk/           short Beamer deck for class (8 slides) and its figure script
 ```
 
 - Dependencies are in `requirements.txt` (NumPy, SciPy, Matplotlib, pytest). In cloud sessions, the SessionStart hook in `.claude/settings.json` runs `scripts/install_pkgs.sh` to install them.
@@ -59,6 +59,6 @@ talk/           short Beamer deck for class (11 slides) and its figure script
 - [x] Step 3: validation tests (figures: experiments 05 and 06), 2026-11-02
 - [x] Step 4: physics experiments 02, 03, 04 and the animation (GIF from experiment 04), 2026-11-02; bonus experiment 07 added the same day at Wei's request
 - [x] Step 5: LaTeX report (`report/report.pdf`, 22 pages) and Beamer deck (`slides/slides.pdf`, 19 + 3 backup slides), 2026-11-03
-- [x] Short talk for class (`talk/talk.pdf`), 2026-11-29, at Wei's request: simpler figures, one idea per slide. After the professor's feedback on v3: real parameters ($I$, $T$, $k$, $\hbar$; $K = kT/I$, $\hbar_{\rm eff} = \hbar T/I$) and a slide on what sets $\xi$ (v4). v5, 2026-11-30, at Wei's request: fewer formulas on the presented slides (only $K = kT/I$ and $k/\hbar$), details in 4 backup slides
+- [x] Short talk for class (`talk/talk.pdf`), 2026-11-29, at Wei's request: simpler figures, one idea per slide. After the professor's feedback on v3: real parameters ($I$, $T$, $k$, $\hbar$; $K = kT/I$, $\hbar_{\rm eff} = \hbar T/I$) and a slide on what sets $\xi$ (v4). v5, 2026-11-30, at Wei's request: fewer formulas on the presented slides (only $K = kT/I$ and $k/\hbar$), details in 4 backup slides. v6, 2026-12-07, at Wei's request: no backup slides, 8 slides starting from the particle on a ring seen in class; cold atoms and the PHY 315 links folded into the summary
 
 Update this list at the end of each step.

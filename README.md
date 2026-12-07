@@ -2,7 +2,7 @@
 
 Classical and quantum simulations of the kicked rotor, a particle on a ring that gets a sharp kick once per period. With strong kicks, the classical momentum spreads forever like a random walk. The quantum spread follows the classical growth for a while and then stops. This effect, dynamical localization, is the subject of this final project for an undergraduate quantum mechanics course.
 
-The write-up is in [`report/report.pdf`](report/report.pdf) (22 pages) and the full talk in [`slides/slides.pdf`](slides/slides.pdf) (19 slides plus 3 backup slides). A short version of the talk for class, 11 slides, is in [`talk/talk.pdf`](talk/talk.pdf). The plan and all verified notes are in [PLAN.md](PLAN.md).
+The write-up is in [`report/report.pdf`](report/report.pdf) (22 pages) and the full talk in [`slides/slides.pdf`](slides/slides.pdf) (19 slides plus 3 backup slides). A short version of the talk for class, 8 slides, is in [`talk/talk.pdf`](talk/talk.pdf). The plan and all verified notes are in [PLAN.md](PLAN.md).
 
 ## How to run
 
@@ -94,7 +94,7 @@ The animation frames in `slides/anim/` are cut from the GIF by `slides/make_anim
 
 ## Short talk
 
-`talk/talk.pdf` is a short Beamer deck: 11 numbered slides, one idea each, plus 4 backup slides (from the rotor to the standard map, Floquet states, why the growth stops after about $\xi$ kicks, and the cold-atom numbers). It keeps the rotor's real parameters in view: moment of inertia $I$, kick period $T$, kick strength $k$ and $\hbar$. The presented slides use only $K = kT/I$ and $k/\hbar$; the effective Planck constant $\hbar_{\rm eff} = \hbar T/I$ (the code's `hbar`) appears only in the backup slides. One slide shows how the parameters set the localization length, $\xi \approx \tfrac12 (k/\hbar)^2$, using experiment 07's scan. The figures are drawn at the size they have on the slides, so their text stays readable. To redraw them (about 2 minutes) and rebuild the deck:
+`talk/talk.pdf` is a short Beamer deck: 8 slides plus references, one idea each, with no backup slides. It starts from the particle on a ring seen in class ($L_z = m\hbar$, $E_m = m^2\hbar^2/2I$) and keeps the rotor's real parameters in view: moment of inertia $I$, kick period $T$, kick strength $k$ and $\hbar$. The slides use only $K = kT/I$ and $k/\hbar$; the code's `hbar` is $\hbar T/I$. One slide shows how the parameters set the localization length, $\xi \approx \tfrac12 (k/\hbar)^2$, using experiment 07's scan. The figures are drawn at the size they have on the slides, so their text stays readable (the script also draws two figures used only by earlier versions of the deck). To redraw them (about 2 minutes) and rebuild the deck:
 
 ```powershell
 .\.venv\Scripts\python talk\make_figures.py
