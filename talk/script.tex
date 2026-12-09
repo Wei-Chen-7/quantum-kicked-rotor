@@ -1,0 +1,362 @@
+% Spoken script for talk.pdf (v6), one page per slide, with a Chinese translation.
+% Build from this folder, after talk.pdf: latexmk -xelatex script.tex
+\documentclass[11pt]{article}
+\usepackage[letterpaper, margin=0.85in]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[most]{tcolorbox}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}[AutoFakeBold]
+\setCJKsansfont{Noto Sans CJK SC}[AutoFakeBold]
+\newfontfamily\ipafont{DejaVu Serif}[Scale=0.9]  % has the IPA letters that Latin Modern lacks
+\newcommand{\ipa}[1]{{\ipafont #1}}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\linespread{1.08}
+
+\definecolor{cue}{HTML}{1F77B4}
+\definecolor{tipframe}{HTML}{C05600}
+\newcommand{\cue}[1]{{\color{cue}\small\sffamily[#1]}}
+
+\newtcolorbox{zh}{enhanced, breakable, colback=black!3, colframe=black!35, boxrule=0.5pt, arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt, title={中文翻译}, fonttitle=\sffamily\bfseries\small,
+  coltitle=black, colbacktitle=black!10, before upper={\setlength{\parskip}{0.45em}}}
+\newtcolorbox{tip}{enhanced, colback=orange!7, colframe=tipframe, boxrule=0.5pt, arc=2pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt}
+
+% \slide{number}{title}{minutes}{page of talk.pdf}
+\newcommand{\slide}[4]{%
+  \newpage
+  {\Large\bfseries #1\hfill{\normalsize\mdseries\color{black!60}#3}}\par\vspace{-0.3em}
+  {\large #2}\par\vspace{0.2em}
+  \begin{center}\fbox{\includegraphics[page=#4, width=0.56\textwidth]{talk.pdf}}\end{center}
+  \vspace{-0.4em}}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+\begin{center}
+  {\LARGE\bfseries Talk script}\par\vspace{0.4em}
+  {\large Dynamical Localization in the Quantum Kicked Rotor}\par\vspace{0.2em}
+  Wei Chen \quad PHY 315 \quad December 2026
+\end{center}
+
+\section*{怎么用这份讲稿}
+\begin{enumerate}
+  \item 先大声读两三遍，读顺就行，不用背。
+  \item 然后只看每页的第一句话，后面的内容用自己的话说。
+  \item 一边讲一边指图。蓝色方括号里写的就是该指的地方，比如 \cue{the blue line}。
+  \item 掐一次时间，目标是 10 到 11 分钟。超时就先删第 3 页和第 7 页里的例子，每页的第一句和最后一句保留。
+\end{enumerate}
+
+\section*{时间分配}
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+  \toprule
+  页 & 内容 & 时间 \\
+  \midrule
+  标题 & Title & 20 s \\
+  1 & The question & 1 min \\
+  2 & The kicked rotor & 1.5 min \\
+  3 & How to read a phase plot & 1.5 min \\
+  4 & Classical vs.\ quantum: the energy & 1.5 min \\
+  5 & Where the momentum ends up & 1 min \\
+  6 & What sets the localization length? & 1.5 min \\
+  7 & Why it stops: interference & 1.5 min \\
+  8 & Summary & 1 min \\
+  \midrule
+  & 合计 & 约 10.5 min \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section*{符号怎么读}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\centering\arraybackslash}p{0.12\textwidth}p{0.3\textwidth}p{0.45\textwidth}@{}}
+  \toprule
+  符号 & 英文读法 & 说明 \\
+  \midrule
+  $\hbar$ & ``h-bar'' & \\
+  $\xi$ & ``xi'' & 读 \ipa{/zaɪ/} 或 \ipa{/ksaɪ/} \\
+  $\theta$, $\phi$, $\psi$ & ``theta'', ``phi'', ``psi'' & phi 读 \ipa{/faɪ/}，psi 读 \ipa{/saɪ/} \\
+  $\omega$ & ``omega'' & 不要读成 ``w''，教授课上专门提过 \\
+  $\langle p^2\rangle$ & ``the average of p squared'' & \\
+  $k/\hbar$ & ``k over h-bar'' & \\
+  Floquet & ``flo-KAY'' & \\
+  Ehrenfest & ``AIR-en-fest'' & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------------
+\slide{Title}{Dynamical Localization in the Quantum Kicked Rotor}{20 s}{1}
+
+Hi everyone. My project is about the quantum kicked rotor. The short version: a quantum system can stop
+absorbing energy, even when the classical version of the same system is chaotic and absorbs energy forever.
+
+\begin{zh}
+大家好。我的项目是关于量子踢转子（quantum kicked rotor）的。简单来说：即使一个系统的经典版本是混沌的、会一直吸收能量，它的量子版本也可能停止吸收能量。
+\end{zh}
+
+\begin{tip}
+\textbf{提示：}开场只说这一句结论，让大家知道最后要听到什么。
+\end{tip}
+
+% ---------------------------------------------------------------------------
+\slide{Slide 1}{The question}{1 min}{2}
+
+Let me start with chaos. \cue{the plot} These are two classical runs of my system. Their starting angles differ
+by one part in a million. For about 13 kicks they follow the same path. Then they become completely different.
+That is what chaos means: tiny differences grow very fast.
+
+Quantum mechanics is different. \cue{the equation} Time evolution is unitary, so the overlap of two states
+never changes. If two states start close, they stay close. They can't fly apart like the classical runs.
+
+So my question is: what does quantum mechanics do with a system that is chaotic classically?
+
+\begin{zh}
+先从混沌说起。\cue{指图}这是我的系统的两次经典模拟。它们的初始角度只差百万分之一。前大约 13 次踢，它们走的是同一条路，之后就完全不一样了。这就是混沌的意思：极小的差别会长得非常快。
+
+量子力学不一样。\cue{指公式}时间演化是幺正的，所以两个态的重叠（内积）永远不变。两个态一开始很接近，就会一直很接近，不可能像经典轨道那样分开。
+
+所以我的问题是：如果一个系统在经典上是混沌的，量子力学会让它怎么样？
+\end{zh}
+
+\begin{tip}
+\textbf{提示：}最后那个问题要停一下，慢慢说。整个报告就是在回答它。
+\end{tip}
+
+% ---------------------------------------------------------------------------
+\slide{Slide 2}{The kicked rotor}{1.5 min}{3}
+
+To answer it, I use the simplest system I could find. In class we solved the rigid rotor. The $\phi$ part of
+the spherical harmonics, $e^{im\phi}$, is a particle on a ring. It only has $L_z$. The states are
+$e^{im\theta}$, the angular momentum is $m\hbar$, and the energy is $m^2\hbar^2/2I$. My angle $\theta$ is the
+same as $\phi$ in class.
+
+Now I kick it. \cue{the red arrow, then the pulses} Every $T$ seconds it gets a short kick with strength $k$.
+The Hamiltonian is $L^2/2I$, plus $k\cos\theta$ times a train of delta functions.
+
+Each kick changes the angular momentum by $k\sin\theta$. So the effect of a kick depends on where the rotor is
+when the kick comes, like pushing a swing at different moments.
+
+One number tells us how chaotic this is: $K = kT/I$. When $K$ is large, the motion is chaotic.
+
+\begin{zh}
+为了回答这个问题，我用了能找到的最简单的系统。课上我们解过刚性转子。球谐函数里 $\phi$ 的那部分 $e^{im\phi}$，就是一个环上的粒子。它只有 $L_z$。它的态是 $e^{im\theta}$，角动量是 $m\hbar$，能量是 $m^2\hbar^2/2I$。我的角度 $\theta$ 就是课上的 $\phi$。
+
+现在我来踢它。\cue{指红色箭头，再指下面的脉冲}每隔 $T$ 秒，它挨一次强度为 $k$ 的短促的踢。哈密顿量是 $L^2/2I$ 加上 $k\cos\theta$ 乘以一串 delta 函数。
+
+每踢一次，角动量改变 $k\sin\theta$。所以踢的效果取决于踢的那一刻转子转到了哪里，就像在不同的时机推秋千。
+
+只要一个数就能说明它有多混沌：$K = kT/I$。$K$ 大的时候，运动就是混沌的。
+\end{zh}
+
+\begin{tip}
+\textbf{提示：}先说“课上学过的环上粒子”，再说“加上踢”。这样同学一开始就知道这是课上内容的延伸。
+\end{tip}
+
+% ---------------------------------------------------------------------------
+\slide{Slide 3}{How to read a phase plot}{1.5 min}{4}
+
+How do we see chaos? With a phase plot. \cue{the dots} Each dot is the angle and the momentum just before a
+kick, like a photo taken with a strobe light. The numbers show the first kicks: 0, 1, 2, 3, 4.
+
+\cue{left panel} On the left the kicks are weak, $K = 0.5$. The dots of one run land on a smooth curve. That is
+regular motion. Curves that go all the way across act like walls: the momentum can't get past them.
+
+\cue{right panel} On the right, $K = 5$. One single run fills the whole square. That is chaos. Above $K$ of
+about 1, the last wall breaks, so the momentum can wander as far as it wants.
+
+\begin{zh}
+怎么“看见”混沌？用相图。\cue{指点}每个点是某次踢之前的角度和动量，就像用频闪灯拍的照片。数字标的是前几次踢：0、1、2、3、4。
+
+\cue{左图}左边踢得很轻，$K = 0.5$。一次运行的点落在一条光滑的曲线上，这是规则运动。横贯整张图的曲线就像墙，动量穿不过去。
+
+\cue{右图}右边 $K = 5$。一次运行就把整个正方形铺满了，这就是混沌。$K$ 超过大约 1 以后，最后一道墙也破了，所以动量想跑多远就跑多远。
+\end{zh}
+
+\begin{tip}
+\textbf{提示：}指着编号 0、1、2 的点讲“每踢一次拍一张照片”，大家就懂相图了。
+\end{tip}
+
+% ---------------------------------------------------------------------------
+\slide{Slide 4}{Classical vs.\ quantum: the energy}{1.5 min}{5}
+
+Now the main result. \cue{the blue line} In blue is the classical energy, averaged over twenty thousand runs,
+at $K = 5$. The angle is almost random at each kick, so each kick pushes the momentum up or down at random.
+That is a random walk, and the energy grows linearly, forever.
+
+\cue{the orange line} In orange is the quantum result for the same Hamiltonian. I solve the Schrödinger equation
+exactly on the computer. For about 12 kicks it follows the classical curve. Then it stops. After 150 kicks the
+quantum energy is about ten times smaller than the classical one, and it is not growing anymore.
+
+This is called dynamical localization. It was first seen in computer simulations by Casati and coworkers in
+1979.
+
+\begin{zh}
+现在是主要结果。\cue{指蓝线}蓝色是经典能量，是两万次运行的平均，$K = 5$。每次踢的时候角度几乎是随机的，所以每踢一次，动量随机地往上或往下推一下。这是随机游走，能量线性增长，永远不停。
+
+\cue{指橙线}橙色是同一个哈密顿量的量子结果。我在电脑上精确地解了薛定谔方程。前大约 12 次踢，它跟着经典曲线走，然后就停了。踢了 150 次之后，量子的能量只有经典的大约十分之一，而且不再增长。
+
+这叫做动力学局域化（dynamical localization）。1979 年，Casati 等人在计算机模拟中第一次看到它。
+\end{zh}
+
+\begin{tip}
+\textbf{提示：}这页最重要，讲慢一点。“Blue is classical, orange is quantum” 一定要说出来。
+\end{tip}
+
+% ---------------------------------------------------------------------------
+\slide{Slide 5}{Where the momentum ends up}{1 min}{6}
+
+Where does the momentum end up? This plot shows the probability of each momentum, $L = m\hbar$, after 5000
+kicks. The vertical axis is logarithmic: each tick is a factor of ten thousand.
+
+\cue{blue} The classical distribution is very wide, and it is still spreading. \cue{orange} The quantum one is
+narrow. Its sides are straight lines on this log scale, which means the probability falls off exponentially.
+The width of this tent is called the localization length, $\xi$. Here it is about 45 momentum steps.
+
+\begin{zh}
+动量最后停在哪里？这张图是踢了 5000 次之后，每个动量 $L = m\hbar$ 的概率。纵轴是对数坐标：每一格差一万倍。
+
+\cue{蓝色}经典分布非常宽，而且还在变宽。\cue{橙色}量子分布很窄，在对数坐标下两边是直线，意思是概率按指数衰减。这个“帐篷”的宽度叫做局域化长度 $\xi$。这里大约是 45 个动量格子。
+\end{zh}
+
+\begin{tip}
+\textbf{提示：}先提醒大家纵轴是对数坐标，不然听众看不懂“直线”是什么意思。
+\end{tip}
+
+% ---------------------------------------------------------------------------
+\slide{Slide 6}{What sets the localization length?}{1.5 min}{7}
+
+So what sets $\xi$? Here I bring back the real parameters: $I$, $T$, $k$ and $\hbar$.
+
+One kick changes $L$ by up to $k$. So $m$ jumps by up to $k/\hbar$ steps, in a random direction. After $n$
+kicks, this random walk gives an average of $m^2$ of about one half of $(k/\hbar)^2$, times $n$.
+
+The walk stops after roughly $\xi$ kicks. That comes from the energy-time uncertainty. At that point the spread
+is about $\xi$. Put the two together, and $\xi$ is about one half of $k/\hbar$, squared.
+
+\cue{the plot} The dots are my simulations, the dashed line is this formula, and the dots follow the line.
+\cue{the circled dot} The circled dot is the case from the last two slides: $k/\hbar$ is 10, so the formula
+gives 50, and I measure 45.
+
+So only the kick strength in units of $\hbar$ matters. $I$ and $T$ drop out: they only decide whether the
+motion is chaotic. In real units, the width in angular momentum is $k^2/2\hbar$. If $\hbar$ goes to zero, this
+goes to infinity: no localization, which is the classical result.
+
+\begin{zh}
+那么 $\xi$ 由什么决定？这里我把真实的物理参数放回来：$I$、$T$、$k$ 和 $\hbar$。
+
+踢一次，$L$ 最多改变 $k$，所以 $m$ 最多跳 $k/\hbar$ 格，方向是随机的。踢 $n$ 次之后，这个随机游走给出的 $m^2$ 平均值，大约是 $(k/\hbar)^2$ 的一半乘以 $n$。
+
+大约踢 $\xi$ 次之后，随机游走就停了，这来自能量-时间不确定关系。那时分布的宽度大约是 $\xi$。把这两件事放在一起，就得到：$\xi$ 大约是 $k/\hbar$ 的平方的一半。
+
+\cue{指图}点是我的模拟结果，虚线是这个公式，点沿着这条线走。\cue{指圈出的点}圈出来的点就是前两页的情况：$k/\hbar = 10$，公式给出 50，我测到的是 45。
+
+所以只有“以 $\hbar$ 为单位的踢的强度”起作用。$I$ 和 $T$ 消掉了，它们只决定运动是不是混沌。换成真实单位，角动量的宽度是 $k^2/2\hbar$。如果 $\hbar$ 趋于零，宽度趋于无穷：没有局域化，正好回到经典的结果。
+\end{zh}
+
+\begin{tip}
+\textbf{提示：}这页回答的是教授的问题。最后一句“$\hbar \to 0$ 回到经典”一定要说，教授会喜欢。
+\end{tip}
+
+% ---------------------------------------------------------------------------
+\slide{Slide 7}{Why it stops: interference}{1.5 min}{8}
+
+Why does it stop? Because quantum particles are waves, and waves interfere.
+
+\cue{left} The same thing happens in a famous problem from solid-state physics. Anderson showed in 1958 that an
+electron in a crystal with random site energies does not spread. Its waves scatter, interfere, and cancel, so
+it stays near where it started.
+
+\cue{right} In the kicked rotor, the ``sites'' are the momentum steps $m$. Between kicks, each $m$ picks up a
+phase $\hbar T m^2/2I$. These phases jump around in a way that looks random. Mathematically it is the same
+problem, so the rotor gets stuck too, but in momentum instead of position. Fishman, Grempel and Prange showed
+this in 1982.
+
+\begin{zh}
+为什么会停？因为量子粒子是波，波会干涉。
+
+\cue{左图}固体物理里有一个著名的问题，发生的是同一件事。Anderson 在 1958 年证明：在格点能量随机的晶体里，电子不会扩散开。它的波被散射、互相干涉、互相抵消，所以它停在出发点附近。
+
+\cue{右图}在踢转子里，“格点”就是动量格子 $m$。两次踢之间，每个 $m$ 获得一个相位 $\hbar T m^2/2I$。这些相位跳来跳去，看起来像随机数。数学上这是同一个问题，所以转子也被困住了，只不过困在动量空间，而不是位置空间。Fishman、Grempel 和 Prange 在 1982 年证明了这一点。
+\end{zh}
+
+\begin{tip}
+\textbf{提示：}左右两张图的结构一样：上面是“看起来随机的数”，下面是“停在中间”。可以指着说
+“same picture: left in position, right in momentum”。
+\end{tip}
+
+% ---------------------------------------------------------------------------
+\slide{Slide 8}{Summary}{1 min}{9}
+
+To summarize. Classically, the kicked rotor is chaotic, and its energy grows forever. Quantum mechanically, the
+energy stops growing. That is dynamical localization, and the width is about one half of $(k/\hbar)^2$. The
+reason is interference, the same physics as Anderson localization. And it is real: in 1995, Moore and coworkers
+saw it with cold atoms in a pulsed laser, and the growth stopped after about 8 kicks.
+
+This builds directly on our class. We start from the particle on a ring and add kicks. Stationary states become
+Floquet states, states that only pick up a phase per kick. The Ehrenfest theorem holds only for about 12 kicks.
+And the energy-time uncertainty tells us when the growth stops.
+
+Thank you. I'm happy to take questions.
+
+\begin{zh}
+总结一下。经典的踢转子是混沌的，能量一直增长。量子的踢转子，能量会停止增长，这就是动力学局域化，宽度大约是 $(k/\hbar)^2$ 的一半。原因是干涉，和 Anderson 局域化是同样的物理。而且这是真实存在的：1995 年，Moore 等人用冷原子和脉冲激光观测到了它，增长在大约 8 次踢后停止。
+
+这直接建立在我们课上的内容之上。我们从环上粒子出发，加上踢。定态变成了 Floquet 态，也就是每踢一次只多一个相位的态。Ehrenfest 定理只在大约 12 次踢之内成立。能量-时间不确定关系告诉我们增长什么时候停止。
+
+谢谢大家，欢迎提问。
+\end{zh}
+
+\begin{tip}
+\textbf{提示：}参考文献页不用讲，停在总结页回答问题。
+\end{tip}
+
+% ---------------------------------------------------------------------------
+\newpage
+{\Large\bfseries Likely questions}\par
+{\large 可能被问的问题}\par\vspace{0.6em}
+
+\newcommand{\qa}[4]{%
+  \textbf{Q: #1}\par\vspace{-0.3em}
+  A: #2\par\vspace{-0.2em}
+  {\color{black!70}问：#3\par\vspace{-0.3em}答：#4}\par\vspace{0.6em}}
+
+\qa{Why can't quantum mechanics be chaotic the classical way?}
+{Time evolution is unitary, so the overlap of two states never changes. Two states can't separate
+exponentially.}
+{为什么量子力学不能像经典那样混沌？}
+{时间演化是幺正的，两个态的重叠永远不变，所以两个态不可能指数地分开。}
+
+\qa{Why does the growth stop at about 12 kicks, when $\xi$ is 45?}
+{``Stops after about $\xi$ kicks'' is only an order of magnitude. The measured stop is 0.1 to 0.3 of $\xi$.}
+{为什么增长大约 12 次踢就停了，而 $\xi$ 是 45？}
+{“大约 $\xi$ 次踢后停止”只是数量级的估计。实际测到的停止时间是 $\xi$ 的 0.1 到 0.3 倍。}
+
+\qa{What is a Floquet state?}
+{It is like a stationary state, but for a Hamiltonian that repeats in time. After one period it comes back to
+itself, times a phase $e^{-i\omega}$.}
+{什么是 Floquet 态？}
+{它像定态，但用于随时间周期性重复的哈密顿量。经过一个周期，它回到自己，只多乘一个相位 $e^{-i\omega}$。}
+
+\qa{Is your numerical method an approximation?}
+{No. A kick multiplies $\psi(\theta)$ by a phase, and the free rotation multiplies each $m$ by a phase. An FFT
+switches between $\theta$ and $m$. I checked the code against exact results.}
+{你的数值方法是近似吗？}
+{不是。踢一次就是把 $\psi(\theta)$ 乘一个相位，自由转动就是把每个 $m$ 乘一个相位，FFT 负责在 $\theta$ 和 $m$ 之间切换。我用精确结果检验过程序。}
+
+\qa{Are there exceptions?}
+{Yes. If $\hbar T/I$ is a rational multiple of $4\pi$, the phases repeat, and the energy grows forever. This is
+called a quantum resonance. I used it as a test of my code.}
+{有例外吗？}
+{有。如果 $\hbar T/I$ 是 $4\pi$ 的有理数倍，相位会重复，能量会一直增长。这叫量子共振。我用它来检验我的程序。}
+
+\end{document}
