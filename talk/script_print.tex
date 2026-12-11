@@ -1,0 +1,155 @@
+% Printable cue sheet: the English script from script.tex only, in a larger font, one block per slide.
+% Keep the text in step with script.tex. Build from this folder: latexmk -pdf script_print.tex
+\documentclass[12pt]{article}
+\usepackage[letterpaper, margin=0.75in, top=0.7in, bottom=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize Dynamical Localization in the Quantum Kicked Rotor \quad Wei Chen}
+\fancyfoot[R]{\footnotesize page \thepage\ of \pageref{LastPage}}
+
+% what to point at, in small sans-serif capitals so it shows in black-and-white print
+\newcommand{\cue}[1]{{\sffamily\small[#1]}}
+% one slide: title, time, then its text; the minipage keeps a slide on one sheet
+\newenvironment{slide}[3]{%
+  \par\addvspace{0.7em}\noindent\begin{minipage}{\linewidth}
+  \rule{\linewidth}{0.6pt}\par\vspace{0.15em}
+  {\large\bfseries #1\quad #2\hfill\normalfont\normalsize #3}\par\vspace{0.3em}
+  \setlength{\parskip}{0.6em}\fontsize{13pt}{17.5pt}\selectfont}
+  {\end{minipage}\par}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Talk script}\par\vspace{0.2em}
+  Dynamical Localization in the Quantum Kicked Rotor \quad about 10 minutes
+\end{center}
+
+\begin{slide}{Title}{}{20 s}
+\textbf{Hi everyone. My project is about the quantum kicked rotor.} The short version: a quantum system can
+stop absorbing energy, even when the classical version of the same system is chaotic and absorbs energy
+forever.
+\end{slide}
+
+\begin{slide}{1}{The question}{1 min}
+\textbf{Let me start with chaos.} \cue{the plot} These are two classical runs of my system. Their starting
+angles differ by one part in a million. For about \textbf{13 kicks} they follow the same path, then they become
+completely different. That is chaos: tiny differences grow very fast.
+
+\cue{the equation} Quantum mechanics is different. Time evolution is unitary, so this overlap between two states
+never changes. Two quantum states can't fly apart.
+
+So my question is: what does quantum mechanics do with a system that is chaotic classically?
+\end{slide}
+
+\begin{slide}{2}{The kicked rotor}{1.5 min}
+\textbf{To answer it, I use the simplest system I could find.} \cue{first bullet} This is the particle on a ring
+from class: the $\phi$ part of the rigid rotor. My angle $\theta$ is the same as $\phi$ in class.
+
+Now I kick it. \cue{the red arrow, then the pulses} The red arrow is a kick, and the kicks come once every kick
+period $T$. \cue{the Hamiltonian} This is the Hamiltonian: the first term is the rotation energy, the second term
+is the kicks.
+
+\cue{third bullet} Each kick changes the angular momentum, and by how much depends on the angle at that moment,
+like pushing a swing at different times.
+
+\cue{last bullet} One number tells us how chaotic this is: the chaos parameter, \textbf{capital $K$}. When it is
+large, the motion is chaotic.
+\end{slide}
+
+\begin{slide}{3}{How to read a phase plot}{1 min}
+\textbf{How do we see chaos? With a phase plot.} \cue{the numbered dots} Each dot is the angle and the momentum
+just before a kick, like a strobe photo. The numbers are the first kicks.
+
+\cue{left panel} With weak kicks, the dots of one run lie on a curve. That is regular motion, and curves that go
+all the way across are walls for the momentum.
+
+\cue{right panel} With strong kicks, one run fills the whole square. That is chaos: there are no walls left, so
+the momentum can wander off.
+\end{slide}
+
+\begin{slide}{4}{Classical vs.\ quantum: the energy}{1.5 min}
+\textbf{Now the main result.} \cue{the blue line} Blue is the classical energy. Each kick pushes the momentum up
+or down at random, so it is a random walk, and the energy grows forever.
+
+\cue{the orange line} Orange is the quantum result: I solve the Schrödinger equation exactly for the same
+Hamiltonian. \cue{the break-time arrow} It follows the classical curve for about \textbf{12 kicks}, then it stops.
+After 150 kicks it is about ten times smaller than the classical energy, and it is not growing anymore.
+
+This is called \textbf{dynamical localization}. It was first seen in computer simulations in 1979.
+\end{slide}
+
+\begin{slide}{5}{Where the momentum ends up}{1 min}
+\textbf{Where does the momentum end up?} \cue{the plot} This is the probability of each momentum after 5000
+kicks, on a log scale.
+
+\cue{blue} Classical: very wide, and still spreading. \cue{orange} Quantum: narrow, with straight sides on the
+log scale, so it falls off exponentially. \cue{last bullet} Its width is called the localization length, $\xi$.
+Here it is about \textbf{45 momentum steps}.
+\end{slide}
+
+\begin{slide}{6}{What sets the localization length?}{1.5 min}
+\textbf{So what sets the localization length?} \cue{first bullet} One kick changes the angular momentum by up to
+the kick strength, small $k$, so the momentum moves by up to $k$ over $\hbar$ steps, at random.
+\cue{second bullet} That is a random walk again. \cue{third bullet} It stops after roughly $\xi$ kicks, because of
+the energy-time uncertainty. Putting these together gives \cue{the formula} this result: the localization length
+is about \textbf{one half of $k$ over $\hbar$, squared}.
+
+\cue{the plot} The dots are my simulations and the dashed line is this formula, and they agree. \cue{the circled
+dot} The circled dot is the case from the last two slides: the formula gives \textbf{50}, and I measure
+\textbf{45}.
+
+\cue{last two bullets} So only the kick strength in units of $\hbar$ matters. The moment of inertia and the kick
+period only decide whether the motion is chaotic. And if $\hbar$ goes to zero, the width goes to infinity: no
+localization, which is the classical limit.
+\end{slide}
+
+\begin{slide}{7}{Why it stops: interference}{1 min}
+\textbf{Why does it stop? Because quantum particles are waves, and waves interfere.}
+
+\cue{left} Anderson showed in 1958 that an electron in a crystal with random energies stays near where it
+started: its scattered waves cancel out. \cue{right} The kicked rotor is the same problem, but in momentum.
+\cue{the gray phases} These phases between kicks look random, so the rotor gets stuck in momentum instead of in
+position.
+\end{slide}
+
+\begin{slide}{8}{Summary}{1 min}
+\textbf{To summarize.} \cue{take-home message} Classically, the energy grows forever. Quantum mechanically, it
+stops, within the localization length. The reason is interference, and it has also been seen with cold atoms in
+the lab.
+
+\cue{the table} And this builds directly on our class: \cue{each row} the particle on a ring, stationary states,
+the Ehrenfest theorem, and the energy-time uncertainty.
+
+\textbf{Thank you. I'm happy to take questions.}
+\end{slide}
+
+\begin{slide}{If asked}{}{}
+\textbf{Why can't quantum mechanics be chaotic the classical way?} Time evolution is unitary, so the overlap of
+two states never changes. Two states can't separate exponentially.
+
+\textbf{Why does it stop at about 12 kicks, when $\xi$ is 45?} ``Stops after about $\xi$ kicks'' is only an order
+of magnitude. The measured stop is 0.1 to 0.3 of the localization length.
+
+\textbf{What is a Floquet state?} Like a stationary state, but for a Hamiltonian that repeats in time. After one
+kick period it comes back to itself, times a phase $e^{-i\omega}$; $\omega$ is the quasienergy.
+
+\textbf{Is your numerical method an approximation?} No. A kick multiplies the wave function by a phase, and the
+free rotation multiplies each momentum state by a phase. An FFT switches between angle and momentum. I checked
+the code against exact results.
+
+\textbf{Are there exceptions?} Yes. If $\hbar T/I$ (Planck's constant times the kick period over the moment of
+inertia) is a rational multiple of $4\pi$, the phases repeat and the energy grows forever: a quantum resonance.
+I used it as a test of my code.
+\end{slide}
+
+\end{document}
