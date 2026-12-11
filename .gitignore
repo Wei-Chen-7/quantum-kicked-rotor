@@ -22,6 +22,7 @@ venv/
 *.synctex.gz
 *.toc
 *.vrb
+*.xdv
 
 # OS files
 .DS_Store
