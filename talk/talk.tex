@@ -1,4 +1,4 @@
-% Short talk (8 slides plus references) on dynamical localization. Figures: python talk/make_figures.py
+% Short talk (8 slides, a thank-you slide and references) on dynamical localization. Figures: python talk/make_figures.py
 % Build from this folder: latexmk -pdf talk.tex
 \documentclass[aspectratio=169,11pt]{beamer}
 
@@ -95,7 +95,7 @@
       \begin{itemize}
         \item From class: a particle on a ring has only $L_z$, the angular momentum about $z$. Wave functions
         $\psi_m = e^{im\theta}$ (angle $\theta$, integer quantum number $m$), $L_z = m\hbar$, energy
-        $E_m = m^2\hbar^2/2I$ (moment of inertia $I$).
+        $E_m = m^2\hbar^2/2I$ (moment of inertia $I$) \src{2}.
         \item Now kick it every kick period $T$, with kick strength $k$. The Hamiltonian:
         \[ H = \frac{L^2}{2I} + k\cos\theta\sum_n \delta(t-nT) \]
         \item Each kick: angular momentum $L \to L + k\sin\theta$
@@ -115,14 +115,14 @@
   \begin{minipage}[t]{0.38\textwidth}
     \begin{itemize}
       \item One dot is (angle $\theta$, momentum $p$) just before a kick, like a strobe photo. Numbers count
-      the kicks \src{2}.
+      the kicks \src{3}.
     \end{itemize}
   \end{minipage}\hfill
   \begin{minipage}[t]{0.6\textwidth}
     \begin{itemize}
       \item Chaos parameter $K = 0.5$: the dots of one run lie on a curve. Curves across are \alert{walls}
       for the momentum $p$.
-      \item Chaos parameter $K = 5$: one run fills the square. Above $K \approx 1$ the last wall breaks \src{3}.
+      \item Chaos parameter $K = 5$: one run fills the square. Above $K \approx 1$ the last wall breaks \src{4}.
     \end{itemize}
   \end{minipage}
 \end{frame}
@@ -136,7 +136,7 @@
         walk: the energy grows forever.
         \item \qu\ (same Hamiltonian $H$, Schr\"odinger equation): follows the classical curve for about 12
         kicks, then \alert{stops}.
-        \item This is \alert{dynamical localization} \src{4}.
+        \item This is \alert{dynamical localization} \src{5}.
       \end{itemize}
     \end{column}
     \begin{column}{0.55\textwidth}
@@ -178,7 +178,7 @@
         random momentum steps
         \item After $n$ kicks, the spread in the quantum number $m$ is $\avg{m^2} \approx \frac12 (k/\hbar)^2\, n$
         \item It stops after $n \sim \xi$ kicks (energy--time uncertainty), when $\avg{m^2} \sim \xi^2$:
-        \[ \text{localization length}\quad \xi \approx \tfrac{1}{2}\,(k/\hbar)^{2} \quad \src{5} \]
+        \[ \text{localization length}\quad \xi \approx \tfrac{1}{2}\,(k/\hbar)^{2} \quad \src{6} \]
         \item Only $k/\hbar$ matters. The moment of inertia $I$ and the kick period $T$ only set the chaos
         parameter $K = kT/I$ (chaos if $K \gtrsim 1$).
         \item Width in angular momentum: $\hbar\xi \approx k^2/2\hbar$
@@ -198,9 +198,9 @@
   \small
   \begin{itemize}
     \item \textbf{Anderson (1958):} random site energies make an electron's waves interfere and cancel, so it
-    stays near where it started \src{6, 7}.
+    stays near where it started \src{7, 8}.
     \item \textbf{Kicked rotor:} the ``sites'' are the momentum steps $m$. Their phases $\hbar T m^2/2I$ (kick
-    period $T$, moment of inertia $I$) look random. Same math: stuck in momentum \src{8}.
+    period $T$, moment of inertia $I$) look random. Same math: stuck in momentum \src{9}.
   \end{itemize}
 \end{frame}
 
@@ -211,10 +211,10 @@
       \item Classical: chaos, so the energy grows forever.
       \item Quantum: the energy stops (dynamical localization); localization length
       $\xi \approx \frac12 (k/\hbar)^2$, kick strength $k$.
-      \item The cause is interference, as in Anderson localization. Seen with cold atoms \src{9}.
+      \item The cause is interference, as in Anderson localization. Seen with cold atoms \src{10}.
     \end{enumerate}
   \end{block}
-  \textbf{How it builds on PHY 315}\par\vspace{0.2em}
+  \textbf{How it builds on PHY 315} \src{2}\par\vspace{0.2em}
   \small
   \renewcommand{\arraystretch}{1.2}
   \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
@@ -226,26 +226,37 @@
 \end{frame}
 
 % ---------------------------------------------------------------------------
+\begin{frame}[standout]
+  \centering
+  {\Huge Thank you!}\par
+  \vspace{1.2em}
+  {\normalsize Many thanks to Dr.~Krause and the Department of Physics}\par
+  \vspace{1.2em}
+  {\normalsize Questions?}
+\end{frame}
+
+% ---------------------------------------------------------------------------
 \begin{frame}{References}
   \scriptsize
   \begin{enumerate}
     \setlength{\itemsep}{0pt}
     \item[{[1]}] M. C. Gutzwiller, ``Quantum chaos,'' Scientific American \textbf{266}(1), 78 (1992).
-    \item[{[2]}] H. J. Korsch, E. M. Graefe, H.-J. Jodl, ``The kicked rotor: computer-based studies of chaotic
+    \item[{[2]}] Dr.\ Krause, \textit{0-QuantumBook.095}.
+    \item[{[3]}] H. J. Korsch, E. M. Graefe, H.-J. Jodl, ``The kicked rotor: computer-based studies of chaotic
     dynamics,'' Am.\ J. Phys.\ \textbf{76}, 498 (2008).
-    \item[{[3]}] J. M. Greene, ``A method for determining a stochastic transition,'' J. Math.\ Phys.\ \textbf{20},
+    \item[{[4]}] J. M. Greene, ``A method for determining a stochastic transition,'' J. Math.\ Phys.\ \textbf{20},
     1183 (1979).
-    \item[{[4]}] G. Casati, B. V. Chirikov, F. M. Izraelev, J. Ford, ``Stochastic behavior of a quantum pendulum
+    \item[{[5]}] G. Casati, B. V. Chirikov, F. M. Izraelev, J. Ford, ``Stochastic behavior of a quantum pendulum
     under a periodic perturbation,'' Lecture Notes in Physics \textbf{93}, 334 (Springer, 1979).
-    \item[{[5]}] D. L. Shepelyansky, ``Localization of quasienergy eigenfunctions in action space,'' Phys.\ Rev.\
+    \item[{[6]}] D. L. Shepelyansky, ``Localization of quasienergy eigenfunctions in action space,'' Phys.\ Rev.\
     Lett.\ \textbf{56}, 677 (1986).
-    \item[{[6]}] P. W. Anderson, ``Absence of diffusion in certain random lattices,'' Phys.\ Rev.\ \textbf{109},
+    \item[{[7]}] P. W. Anderson, ``Absence of diffusion in certain random lattices,'' Phys.\ Rev.\ \textbf{109},
     1492 (1958).
-    \item[{[7]}] A. Lagendijk, B. van Tiggelen, D. S. Wiersma, ``Fifty years of Anderson localization,'' Physics
+    \item[{[8]}] A. Lagendijk, B. van Tiggelen, D. S. Wiersma, ``Fifty years of Anderson localization,'' Physics
     Today \textbf{62}(8), 24 (2009).
-    \item[{[8]}] S. Fishman, D. R. Grempel, R. E. Prange, ``Chaos, quantum recurrences, and Anderson
+    \item[{[9]}] S. Fishman, D. R. Grempel, R. E. Prange, ``Chaos, quantum recurrences, and Anderson
     localization,'' Phys.\ Rev.\ Lett.\ \textbf{49}, 509 (1982).
-    \item[{[9]}] F. L. Moore, J. C. Robinson, C. F. Bharucha, B. Sundaram, M. G. Raizen, ``Atom optics realization
+    \item[{[10]}] F. L. Moore, J. C. Robinson, C. F. Bharucha, B. Sundaram, M. G. Raizen, ``Atom optics realization
     of the quantum $\delta$-kicked rotor,'' Phys.\ Rev.\ Lett.\ \textbf{75}, 4598 (1995).
   \end{enumerate}
 \end{frame}
