@@ -86,8 +86,8 @@ def fig_two_runs(K=5.0, n_kicks=30, delta=1e-6):
     fig, ax = plt.subplots(figsize=(2.75, 2.0), layout="constrained")
     ax.plot(n, p[:, 0], "-o", ms=3, lw=1.4, color=CLASSICAL)
     ax.plot(n, p[:, 1], "--s", ms=3, lw=1.4, color=TEXT)
-    ax.text(29.5, 1.0, r"start $\theta = 1$", ha="right", va="bottom", fontsize=8.5, color=CLASSICAL)
-    ax.text(29.5, 0.0, r"start $\theta = 1 + 10^{-6}$", ha="right", va="top", fontsize=8.5, color=TEXT)
+    ax.text(29.5, 1.0, r"start: angle $\theta = 1$", ha="right", va="bottom", fontsize=8.5, color=CLASSICAL)
+    ax.text(29.5, 0.0, r"start: angle $\theta = 1 + 10^{-6}$", ha="right", va="top", fontsize=8.5, color=TEXT)
     ax.axvline(split, color=GRID, lw=1, ls=":")
     ax.text(split - 0.6, 0.97, "same path", transform=ax.get_xaxis_transform(), ha="right", va="top", fontsize=9)
     ax.text(split + 0.6, 0.97, "different", transform=ax.get_xaxis_transform(), ha="left", va="top", fontsize=9)
@@ -110,8 +110,8 @@ def fig_phase_plots():
     p1 = classical.wrap_centered(p1)
     ax.plot(th1, p1, ".", ms=1.6, color=CLASSICAL, rasterized=True)
     number_dots(ax, th1, p1)
-    ax.set_title("$K = 0.5$: regular", loc="left")
-    ax.set_ylabel(r"$p$ (mod $2\pi$)")
+    ax.set_title("chaos parameter $K = 0.5$\nregular motion", loc="left", fontsize=9)
+    ax.set_ylabel("momentum $p$\n" + r"(mod $2\pi$)")
     torus_axes(ax)
 
     ax = axes[1]
@@ -119,7 +119,7 @@ def fig_phase_plots():
     p2 = classical.wrap_centered(p2)
     ax.plot(th2, p2, ".", ms=1.6, color=CLASSICAL, rasterized=True)
     number_dots(ax, th2, p2)
-    ax.set_title("$K = 5$: chaotic", loc="left")
+    ax.set_title("chaos parameter $K = 5$\nchaotic motion", loc="left", fontsize=9)
     torus_axes(ax)
     save(fig, "phase_plots")
 
@@ -202,7 +202,7 @@ def fig_distribution(ms, avg, K=5.0, hbar=0.5, n_kicks=5000):
     ax.set_xticks([-400, -200, 0, 200, 400])
     ax.set_ylim(1e-12, 0.3)
     ax.set_yticks([1e-12, 1e-8, 1e-4, 1])
-    ax.set_xlabel(r"momentum $m$  ($L = m\hbar$)")
+    ax.set_xlabel(r"momentum step $m$  ($L = m\hbar$)")
     ax.set_ylabel("probability")
     save(fig, "distribution")
     return xi
@@ -229,7 +229,7 @@ def fig_anderson(ms, avg, K=5.0, hbar=0.5, half_width=150):
     for col, (sites, energy, prob, title, top, xlabel) in enumerate((
         (x, eps, prob_x, "Disordered crystal", "random\nenergy", r"position $x$ (site)"),
         (m, phase, prob_m, rf"Kicked rotor, $k/\hbar = {K / hbar:g}$", "phase\n" + r"$\hbar T m^2/2I$",
-         r"momentum $m$"),
+         r"momentum step $m$"),
     )):
         ax = axes[0, col]
         ax.vlines(sites, 0, energy, color="#999999", lw=0.6)
