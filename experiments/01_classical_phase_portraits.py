@@ -109,7 +109,7 @@ def grid_statistics(K, n_grid, n_transient, n_window, threshold):
 def make_figure(portraits, threshold):
     """2 x 2 grid of phase portraits."""
     fig, axes = plt.subplots(2, 2, figsize=(6.5, 7.0), sharex=True, sharey=True, layout="constrained")
-    for ax, data in zip(axes.flat, portraits):
+    for ax, data in zip(axes.flat, portraits, strict=True):
         plotting.draw_phase_portrait(ax, data["theta"], data["p"], data["chaotic"], data["color_values"])
         plotting.format_torus_axes(ax)
         ax.set_title(f"$K = {data['K']:g}$")
@@ -138,7 +138,7 @@ def print_summary(portraits, stats, paths, elapsed, n_transient, n_window, n_gri
     print()
     print("     K   chaotic area   lambda of chaotic   largest |p_n - p_0|")
     print("                        orbits (median)     in the portraits")
-    for portrait, s in zip(portraits, stats):
+    for portrait, s in zip(portraits, stats, strict=True):
         print(
             f"  {s['K']:4.2f}   {100 * s['chaotic_fraction']:10.1f}%"
             f"   {s['lambda_chaotic']:17.2f}   {portrait['max_dp']:19.1f}"

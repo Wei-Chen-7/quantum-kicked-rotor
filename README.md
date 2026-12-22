@@ -10,7 +10,7 @@ Keep the clone outside Box (Box syncing and `.git` don't mix).
 
 ### One-time setup (Windows PowerShell)
 
-Clone the repo, make a virtual environment in a `.venv` folder inside it, and install the packages from `requirements.txt` into that environment:
+You need Python 3.10 or newer. Clone the repo, make a virtual environment in a `.venv` folder inside it, and install the packages from `requirements.txt` into that environment:
 
 ```powershell
 git clone https://github.com/Wei-Chen-7/quantum-kicked-rotor.git

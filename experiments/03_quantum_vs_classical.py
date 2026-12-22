@@ -29,7 +29,7 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from kicked_rotor import classical, observables, plotting, quantum  # noqa: E402
+from kicked_rotor import classical, plotting, quantum  # noqa: E402
 
 FIGURE_STEM = "03_quantum_vs_classical"
 K = 5.0

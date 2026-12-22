@@ -85,13 +85,22 @@ def classical_D(K_values, n_particles, d_window):
 
 
 def averaged_distribution(K, hbar, N, n_kicks, window):
-    """Time average of |psi_m|^2 over kicks (first, last], sorted by m, and the largest edge probability."""
+    """Time average of |psi_m|^2 over kicks (first, last], sorted by m, and the largest edge probability.
+
+    This is quantum.floquet_step written out, because the momentum amplitudes
+    are already there halfway through the step. Reading them off saves the
+    extra FFT per kick that quantum.to_momentum would need.
+    """
     m = quantum.integer_momenta(N)
     outer = np.abs(m) > 3 * N / 8
     first, last = window
+    kick, free = quantum.floquet_factors(N, K, hbar)
+    psi = quantum.momentum_eigenstate(N)
     total, edge = np.zeros(N), 0.0
-    for n, state in enumerate(quantum.iterate(quantum.momentum_eigenstate(N), K, hbar, n_kicks), start=1):
-        prob = np.abs(quantum.to_momentum(state)) ** 2
+    for n in range(1, n_kicks + 1):
+        c = free * np.fft.fft(kick * psi)
+        psi = np.fft.ifft(c)
+        prob = np.abs(c) ** 2 / N  # fft has no scaling, so |c|^2 sums to N
         edge = max(edge, prob[outer].sum())
         if first < n <= last:
             total += prob
@@ -246,7 +255,7 @@ def main(argv=None):
 
     all_K = sorted(set(K_VALUES) | {K_FIXED})
     D_values, D_errors = classical_D(all_K, N_PARTICLES, D_WINDOW)
-    D, D_err = dict(zip(all_K, D_values)), dict(zip(all_K, D_errors))
+    D, D_err = dict(zip(all_K, D_values, strict=True)), dict(zip(all_K, D_errors, strict=True))
 
     scan = [localization_run(K_FIXED, float(hbar), D[K_FIXED]) for hbar in HBAR_SCAN]
     print(f"  done: K = {K_FIXED:g}, {len(scan)} values of hbar  [{time.perf_counter() - start:.0f} s]", flush=True)

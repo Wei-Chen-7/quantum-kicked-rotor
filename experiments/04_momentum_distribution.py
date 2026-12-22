@@ -129,7 +129,7 @@ def izrailev_shape(m, xi, amp):
 
 def make_figure(results, p_classical, D):
     fig, axes = plt.subplots(1, 3, figsize=(6.5, 3.0), layout="constrained", sharey=True)
-    for ax, (hbar, res) in zip(axes, results.items()):
+    for ax, (hbar, res) in zip(axes, results.items(), strict=True):
         xi_pred = D / hbar**2
         m, avg, fit = res["m"], res["late"], res["fit_late"]
         half_width = 12 * xi_pred

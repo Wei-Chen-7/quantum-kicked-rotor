@@ -136,7 +136,7 @@ def make_figure(growth, scan_K, D_ratio, D_ratio_err, lags):
     ax_a, ax_c = fig.add_subplot(grid[0, 0]), fig.add_subplot(grid[0, 1])
     ax_b = fig.add_subplot(grid[1, :])
 
-    for (K, data), color in zip(growth.items(), ("C0", "C1")):
+    for (K, data), color in zip(growth.items(), ("C0", "C1"), strict=True):
         n = np.arange(1, data["p2"].size + 1)
         ax_a.plot(n, data["p2"] / (K**2 / 2), color=color, lw=1.2, label=rf"$K = {K:g}$")
         slope = data["D"] / (K**2 / 2)
@@ -178,10 +178,10 @@ def make_figure(growth, scan_K, D_ratio, D_ratio_err, lags):
     ax_b.set_title(r"(b) Diffusion rate against $K$")
     ax_b.legend(frameon=False, loc="upper right", fontsize=8, ncols=2)
 
-    for (K, (C, err)), color, marker in zip(lags.items(), ("C3", "C0"), ("o", "s")):
+    for (K, (C, _)), color, marker in zip(lags.items(), ("C3", "C0"), ("o", "s"), strict=True):
         j = np.arange(1, C.size)
         ax_c.plot(j, C[1:], marker=marker, ms=3, lw=0.8, color=color, label=rf"$K = {K:g}$")
-    for K, color in zip(lags, ("C3", "C0")):
+    for K, color in zip(lags, ("C3", "C0"), strict=True):
         ax_c.plot([2, 3], [-jv(2, K) / 2, (jv(3, K) ** 2 - jv(1, K) ** 2) / 2], "x", color=color, ms=6)
     ax_c.axhline(0, color="0.4", lw=0.6)
     ax_c.set_xlabel("lag $j$")
@@ -208,7 +208,7 @@ def print_summary(growth, scan_K, D_ratio, D_ratio_err, lags, paths, elapsed):
     print(f"  typical statistical error of D/(K^2/2): {np.median(D_ratio_err):.3f}")
     print(f"  away from accelerator windows (more than 1.2 from their edges), the five-term formula misses by"
           f" {np.sqrt(np.mean(resid[clear] ** 2)):.3f} rms;")
-    print("  larger than 4 errors at K = " + (", ".join(f"{K:g} ({r:+.3f})" for K, r in zip(scan_K[big], resid[big]))
+    print("  larger than 4 errors at K = " + (", ".join(f"{K:g} ({r:+.3f})" for K, r in zip(scan_K[big], resid[big], strict=True))
                                               or "none"))
     print("  (misses this large are very unlikely to be noise; panel (c) shows where they come from. Several sit")
     print("  near the 4-error line, so this list can change from run to run and from computer to computer)")
